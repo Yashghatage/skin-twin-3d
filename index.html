@@ -1,28 +1,1173 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKIN / Digital Material Lab</title><style>
-:root{font-family:Inter,ui-sans-serif,system-ui,Arial;background:#080d16;color:#eaf1fc}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}button{font:inherit;cursor:pointer}#viewport{position:fixed;inset:0;touch-action:none}canvas{display:block}.top{position:fixed;top:0;left:0;right:0;height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 31px;z-index:5;border-bottom:1px solid #ffffff12;background:linear-gradient(#0a111bdc,#0a111b80);backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:13px}.brandmark{height:35px;width:35px;display:grid;place-items:center;border:1px solid #73d5ee80;color:#84e8f8;border-radius:10px;background:#17344366;font-size:20px}.brand b{letter-spacing:.18em;font-size:13px}.brand small{display:block;color:#8b9bac;font-size:10px;letter-spacing:.13em;margin-top:5px}.actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid #ffffff23;background:#162230b8;color:#d9e8f7;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:650}.btn:hover{background:#24394c}.btn.primary{background:#9be8ea;color:#0c2330;border-color:#9be8ea}.btn.on{border-color:#ff7474;color:#ffb7b7}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7c899a;margin-right:8px}.dot.live{background:#50e6ad;box-shadow:0 0 10px #50e6ad}.hud{position:fixed;z-index:4;left:30px;top:100px;width:202px;padding:17px;background:#0c1625d9;border:1px solid #ffffff20;border-radius:13px;backdrop-filter:blur(12px)}.eyebrow{font-size:10px;letter-spacing:.18em;color:#8fa5ba;text-transform:uppercase}.legend{height:270px;width:17px;border-radius:7px;background:linear-gradient(to top,#1b49c8 0%,#10a9f3 20%,#20dcb7 42%,#f1dd46 63%,#fb822b 81%,#ed303b 100%);box-shadow:0 0 18px #129df522;margin:17px 15px 0 8px}.legendrow{display:flex;align-items:stretch}.ticks{display:flex;flex-direction:column;justify-content:space-between;padding:14px 0 0;color:#a6b9ca;font-size:11px}.reading{margin-top:20px;border-top:1px solid #ffffff16;padding-top:15px;display:flex;justify-content:space-between;align-items:center}.reading strong{font-size:19px;font-variant-numeric:tabular-nums}.reading span{font-size:10px;color:#92a6b8}.bottom{position:fixed;bottom:24px;left:30px;right:30px;z-index:3;display:flex;align-items:end;justify-content:space-between;pointer-events:none}.bottom>*{pointer-events:auto}.info{background:#0c1625ba;border:1px solid #ffffff19;border-radius:12px;padding:13px 16px;color:#a2b4c6;font-size:11px;line-height:1.9}.info b{color:#e5effb}.viewBtns{display:flex;gap:8px}.mini{background:#0c1625d9;border:1px solid #ffffff28;color:#d9e9f6;border-radius:9px;padding:10px 13px;font-size:11px}.mini:hover{background:#284058}.side{position:fixed;z-index:10;right:0;top:0;height:100%;width:min(840px,95vw);background:#0d1523;box-shadow:-20px 0 90px #000b;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}.side.open{transform:translateX(0)}.sideHead{display:flex;align-items:center;justify-content:space-between;padding:22px 27px;border-bottom:1px solid #ffffff1b}.sideHead h2{margin:0;font-size:17px}.side iframe{border:0;width:100%;height:100%;background:#0c1220}.scrim{position:fixed;inset:0;background:#0008;z-index:9;display:none}.scrim.show{display:block}#engine{position:absolute;left:-9999px;width:1px;height:1px;border:0}.toast{position:fixed;top:87px;left:50%;transform:translateX(-50%);background:#142b39;padding:9px 14px;border:1px solid #79c3d655;border-radius:8px;font-size:12px;z-index:8;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}.rec{display:none;color:#ff9191;font-size:11px;font-weight:700;letter-spacing:.12em}.rec.show{display:inline}.helper{font-size:11px;color:#9ab1c4}@media(max-width:700px){.top{padding:0 12px}.brand small{display:none}.brand b{font-size:11px}.actions{gap:5px}.btn{padding:9px;font-size:11px}.hud{top:84px;left:12px;width:125px;padding:11px}.legend{height:180px;margin-right:8px}.ticks{font-size:9px}.bottom{left:12px;right:12px;bottom:12px}.info{max-width:195px;font-size:10px}.viewBtns{flex-direction:column}}
-</style></head><body>
-<div id="viewport"></div><header class="top"><div class="brand"><div class="brandmark">◈</div><div><b>SKIN / MATERIAL LAB</b><small>LIVE ELECTROSTATIC FIELD VISUALIZATION · 305 × 305 MM</small></div></div><div class="actions"><span id="recLabel" class="rec">● REC</span><span class="helper" id="status"><span class="dot"></span>OFFLINE</span><button class="btn primary" id="connect">Connect ESP32</button><button class="btn" id="record">◉ Record</button><button class="btn" id="settings">⚙ Settings</button></div></header>
-<aside class="hud"><div class="eyebrow">Response intensity</div><div style="font-size:12px;margin-top:8px;color:#d6e7f4">Capacitive change (%)</div><div class="legendrow"><div class="legend"></div><div class="ticks" id="ticks"><span>15.0% · HIGH</span><span>12.0%</span><span>9.0%</span><span>6.0%</span><span>3.0%</span><span>0.0% · LOW</span></div></div><div class="reading"><div><span>PEAK RESPONSE</span><br><strong id="peak">0.0%</strong></div><div><span>TOUCHES</span><br><strong id="count">0</strong></div></div><div style="font-size:10px;color:#8198ab;margin-top:12px">Blue → green → yellow → red</div></aside>
-<div class="bottom"><div class="info"><b>SILICONE SENSING SURFACE</b><br>305 × 305 × 2 mm · Continuous response field<br><span id="mode">Waiting for live ESP32 data</span><br><span style="color:#6e879d">Drag orbit · Right-drag pan · Scroll zoom</span></div><div class="viewBtns"><button class="mini" id="topView">TOP</button><button class="mini" id="isoView">ISOMETRIC</button><button class="mini" id="resetView">RESET</button></div></div>
-<div class="toast" id="toast"></div><div class="scrim" id="scrim"></div><section class="side" id="side"><div class="sideHead"><div><div class="eyebrow">Measurement control</div><h2>Calibration & Sensor Settings</h2></div><button class="btn" id="close">✕ Close</button></div><iframe id="calibration" title="Sensor calibration and electrode mapping" src="calibration.html"></iframe></section>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
-const $=id=>document.getElementById(id), viewport=$('viewport');const scene=new THREE.Scene();scene.background=new THREE.Color('#080d16');scene.fog=new THREE.Fog('#080d16',700,1400);const camera=new THREE.PerspectiveCamera(37,innerWidth/innerHeight,1,3000);const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;viewport.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0x9dc8e5,1.5));const light=new THREE.DirectionalLight(0xe9f8ff,2.4);light.position.set(-180,420,210);scene.add(light);const fill=new THREE.DirectionalLight(0x4aa2da,1);fill.position.set(220,90,-140);scene.add(fill);
-const grid=new THREE.GridHelper(800,24,0x23445b,0x182b3c);grid.position.y=-17;scene.add(grid);
-const surfaceSize=305, seg=84;const geometry=new THREE.PlaneGeometry(surfaceSize,surfaceSize,seg,seg);geometry.rotateX(-Math.PI/2);const basePositions=geometry.attributes.position;const colors=new Float32Array(basePositions.count*3);geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));const sheet=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,metalness:.1,roughness:.38,side:THREE.DoubleSide,transparent:false}));scene.add(sheet);const rim=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(305,2.8,305)),new THREE.LineBasicMaterial({color:0x5b8299,transparent:true,opacity:.5}));rim.position.y=-2.1;scene.add(rim);const slab=new THREE.Mesh(new THREE.BoxGeometry(305,3.5,305),new THREE.MeshStandardMaterial({color:0x182b39,metalness:.25,roughness:.55}));slab.position.y=-3.3;scene.add(slab);
-const matColors=['#1442b6','#009ee5','#21d8ae','#f3d748','#fa832d','#e8313d'].map(x=>new THREE.Color(x));function ramp(v){v=Math.max(0,Math.min(1,v));const t=v*(matColors.length-1),i=Math.min(matColors.length-2,Math.floor(t));return matColors[i].clone().lerp(matColors[i+1],t-i);}
-const trackLayer=new THREE.Group();scene.add(trackLayer);const lineMaterials=[new THREE.LineBasicMaterial({color:0xb5fbff,transparent:true,opacity:.9}),new THREE.LineBasicMaterial({color:0xffd59e,transparent:true,opacity:.9})];const dotMaterials=[new THREE.MeshBasicMaterial({color:0xe6feff}),new THREE.MeshBasicMaterial({color:0xffe8b7})];const glowMaterials=[new THREE.MeshBasicMaterial({color:0x57e7ff,transparent:true,opacity:.13,depthWrite:false}),new THREE.MeshBasicMaterial({color:0xffa757,transparent:true,opacity:.13,depthWrite:false})];
-let rawValues=Array(9).fill(0),valid=Array(9).fill(false),tracks=[],touchThreshold=7,scale=15,live=false,activeDemo=false,lastPacket=0,showTrails=true;
-function responseAt(x,z){let sum=0,weight=0;for(let i=0;i<9;i++){if(!valid[i])continue;const cx=-101.666+(i%3)*101.666,cz=-101.666+Math.floor(i/3)*101.666;const d2=((x-cx)/73)**2+((z-cz)/73)**2;const w=Math.exp(-.5*d2);sum+=Math.max(0,rawValues[i])*w;weight+=w;}return weight>0.025?sum/Math.max(1,weight*.8):0;}
-function rebuildField(){const attr=geometry.getAttribute('color');const pos=geometry.getAttribute('position');for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),r=responseAt(x,z);const strength=Math.min(1,Math.max(0,r/scale));const c=ramp(strength);c.multiplyScalar(.67+strength*.45);attr.setXYZ(i,c.r,c.g,c.b);pos.setY(i,Math.min(5,strength*2.6));}attr.needsUpdate=true;pos.needsUpdate=true;geometry.computeVertexNormals();}
-function refreshTracks(){while(trackLayer.children.length){const o=trackLayer.children[0];trackLayer.remove(o);if(o.geometry)o.geometry.dispose();}tracks.slice(0,2).forEach((t,i)=>{const history=t.history||[];const points=history.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).map(p=>new THREE.Vector3((p.x/300-.5)*305,4.5,(p.y/300-.5)*305));if(points.length>1&&showTrails){const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),lineMaterials[i]);trackLayer.add(line);}const x=(t.x/300-.5)*305,z=(t.y/300-.5)*305;const glow=new THREE.Mesh(new THREE.SphereGeometry(9,18,10),glowMaterials[i]);glow.position.set(x,5,z);glow.scale.y=.28;trackLayer.add(glow);const dot=new THREE.Mesh(new THREE.SphereGeometry(3.5,16,12),dotMaterials[i]);dot.position.set(x,7,z);trackLayer.add(dot);const stem=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,5,z),new THREE.Vector3(x,23,z)]),lineMaterials[i]);trackLayer.add(stem);});$('count').textContent=tracks.length;}
-let az=.66,polar=.95,radius=670,target=new THREE.Vector3(0,0,0),dragging=false,dragButton=0,lastX=0,lastY=0;function applyCamera(){camera.position.set(target.x+radius*Math.sin(polar)*Math.sin(az),target.y+radius*Math.cos(polar),target.z+radius*Math.sin(polar)*Math.cos(az));camera.lookAt(target);}applyCamera();const el=renderer.domElement;el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('pointerdown',e=>{dragging=true;dragButton=e.button;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;if(dragButton===2||e.shiftKey){const s=radius/950;const right=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);target.addScaledVector(right,-dx*s).addScaledVector(up,dy*s);}else{az-=dx*.006;polar=Math.max(.05,Math.min(Math.PI-.05,polar+dy*.006));}applyCamera()});el.addEventListener('pointerup',()=>dragging=false);el.addEventListener('pointercancel',()=>dragging=false);el.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(230,Math.min(1600,radius*Math.exp(e.deltaY*.001)));applyCamera()},{passive:false});
-$('topView').onclick=()=>{az=0;polar=.025;applyCamera()};$('isoView').onclick=()=>{az=.66;polar=.95;applyCamera()};$('resetView').onclick=()=>{az=.66;polar=.95;radius=670;target.set(0,0,0);applyCamera()};
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3200)}
-const frame=$('calibration');let ready=false;function engine(action){if(!ready){toast('Calibration engine is loading');return}frame.contentWindow.postMessage({source:'skin-ui',action},location.origin)}
-$('connect').onclick=()=>engine('connect');function panel(open){$('side').classList.toggle('open',open);$('scrim').classList.toggle('show',open)}$('settings').onclick=()=>panel(true);$('close').onclick=()=>panel(false);$('scrim').onclick=()=>panel(false);window.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.source!=='skin-engine')return;const d=e.data;if(d.type==='ready'){ready=true;}if(d.type==='clear'){tracks=[];refreshTracks();}if(d.type==='status'){live=!!d.connected;$('status').innerHTML=`<span class="dot ${live?'live':''}"></span>${live?'LIVE':'OFFLINE'}`;$('connect').textContent=live?'Disconnect':'Connect ESP32';if(!live){rawValues=Array(9).fill(0);valid=Array(9).fill(false);tracks=[];rebuildField();refreshTracks();}}if(d.type==='tracking'){lastPacket=performance.now();rawValues=d.values.map(x=>Number.isFinite(x)?x:0);valid=d.valid;tracks=d.tracks||[];touchThreshold=d.touch;scale=Math.max(1,d.scale||15);$('peak').textContent=Math.max(0,...rawValues).toFixed(1)+'%';$('mode').textContent=tracks.length?'Touch response · continuous stroke':'Live sensor response';const tickEls=$('ticks').children;for(let i=0;i<tickEls.length;i++)tickEls[i].textContent=(scale*(1-i/(tickEls.length-1))).toFixed(1)+'%'+(i===0?' · HIGH':i===tickEls.length-1?' · LOW':'');rebuildField();refreshTracks();}});
-let recorder=null,chunks=[],stream=null;const supported=!!(window.MediaRecorder&&renderer.domElement.captureStream);if(!supported)$('record').title='Recording requires a browser with MediaRecorder and canvas capture';$('record').onclick=()=>{if(!supported){toast('Screen recording not supported in this browser');return}if(recorder&&recorder.state==='recording'){recorder.stop();return}stream=renderer.domElement.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='skin-3d-recording-'+new Date().toISOString().replace(/[:.]/g,'-')+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000);stream.getTracks().forEach(t=>t.stop());$('recLabel').classList.remove('show');$('record').classList.remove('on');$('record').textContent='◉ Record';toast('3D model recording saved')};recorder.start();$('recLabel').classList.add('show');$('record').classList.add('on');$('record').textContent='■ Stop'};
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}window.addEventListener('resize',resize);rebuildField();function loop(){requestAnimationFrame(loop);renderer.render(scene,camera)}loop();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SKIN / Digital Material Lab</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, Arial;
+      background: #080d16;
+      color: #eaf1fc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    button { font: inherit; cursor: pointer; }
+    #viewport { position: fixed; inset: 0; touch-action: none; }
+    canvas { display: block; }
+
+    .top {
+      position: fixed; top: 0; left: 0; right: 0; height: 75px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 31px; z-index: 5;
+      border-bottom: 1px solid #ffffff12;
+      background: linear-gradient(#0a111bdc, #0a111b80);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brandmark {
+      height: 35px; width: 35px; display: grid; place-items: center;
+      border: 1px solid #73d5ee80; color: #84e8f8;
+      border-radius: 10px; background: #17344366; font-size: 20px;
+    }
+    .brand b { letter-spacing: .18em; font-size: 13px; }
+    .brand small { display: block; color: #8b9bac; font-size: 10px; letter-spacing: .13em; margin-top: 5px; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      border: 1px solid #ffffff23; background: #162230b8; color: #d9e8f7;
+      border-radius: 10px; padding: 10px 13px; font-size: 12px; font-weight: 650;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #24394c; }
+    .btn.primary { background: #9be8ea; color: #0c2330; border-color: #9be8ea; }
+    .btn.on { border-color: #ff7474; color: #ffb7b7; }
+    .btn.cloud-on { border-color: #57e7ff88; color: #aef4ff; background: #143245cc; }
+
+    .dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #7c899a; margin-right: 8px; vertical-align: middle;
+    }
+    .dot.live { background: #50e6ad; box-shadow: 0 0 10px #50e6ad; }
+    .dot.cloud { background: #57e7ff; box-shadow: 0 0 10px #57e7ff; }
+    .dot.wait { background: #f3d748; box-shadow: 0 0 8px #f3d74899; }
+
+    .hud {
+      position: fixed; z-index: 4; left: 30px; top: 100px; width: 202px; padding: 17px;
+      background: #0c1625d9; border: 1px solid #ffffff20; border-radius: 13px;
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow { font-size: 10px; letter-spacing: .18em; color: #8fa5ba; text-transform: uppercase; }
+    .legend {
+      height: 270px; width: 17px; border-radius: 7px;
+      background: linear-gradient(to top, #1b49c8 0%, #10a9f3 20%, #20dcb7 42%, #f1dd46 63%, #fb822b 81%, #ed303b 100%);
+      box-shadow: 0 0 18px #129df522; margin: 17px 15px 0 8px;
+    }
+    .legendrow { display: flex; align-items: stretch; }
+    .ticks { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 0 0; color: #a6b9ca; font-size: 11px; }
+    .reading {
+      margin-top: 20px; border-top: 1px solid #ffffff16; padding-top: 15px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .reading strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+    .reading span { font-size: 10px; color: #92a6b8; }
+
+    .bottom {
+      position: fixed; bottom: 24px; left: 30px; right: 30px; z-index: 3;
+      display: flex; align-items: end; justify-content: space-between; pointer-events: none;
+    }
+    .bottom > * { pointer-events: auto; }
+    .info {
+      background: #0c1625ba; border: 1px solid #ffffff19; border-radius: 12px;
+      padding: 13px 16px; color: #a2b4c6; font-size: 11px; line-height: 1.9;
+    }
+    .info b { color: #e5effb; }
+    .viewBtns { display: flex; gap: 8px; }
+    .mini {
+      background: #0c1625d9; border: 1px solid #ffffff28; color: #d9e9f6;
+      border-radius: 9px; padding: 10px 13px; font-size: 11px;
+    }
+    .mini:hover { background: #284058; }
+
+    .side {
+      position: fixed; z-index: 10; right: 0; top: 0; height: 100%;
+      width: min(840px, 95vw); background: #0d1523;
+      box-shadow: -20px 0 90px #000b; transform: translateX(105%);
+      transition: transform .3s ease; display: flex; flex-direction: column;
+    }
+    .side.narrow { width: min(460px, 95vw); }
+    .side.open { transform: translateX(0); }
+    .sideHead {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 27px; border-bottom: 1px solid #ffffff1b;
+    }
+    .sideHead h2 { margin: 4px 0 0; font-size: 17px; }
+    .side iframe { border: 0; width: 100%; height: 100%; background: #0c1220; }
+    .scrim { position: fixed; inset: 0; background: #0008; z-index: 9; display: none; }
+    .scrim.show { display: block; }
+
+    .toast {
+      position: fixed; top: 87px; left: 50%; transform: translateX(-50%);
+      background: #142b39; padding: 9px 14px; border: 1px solid #79c3d655;
+      border-radius: 8px; font-size: 12px; z-index: 12; opacity: 0;
+      transition: opacity .2s; pointer-events: none; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .rec { display: none; color: #ff9191; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    .rec.show { display: inline; }
+    .helper { font-size: 11px; color: #9ab1c4; white-space: nowrap; }
+
+    /* Cloud Drawer UI */
+    .cloudBody {
+      padding: 20px 24px 28px; overflow-y: auto; flex: 1;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .cCard {
+      background: #131e30; border: 1px solid #ffffff1a; border-radius: 12px; padding: 15px;
+    }
+    .cCard h3 { margin: 0 0 8px; font-size: 13px; color: #e9f3ff; letter-spacing: .04em; }
+    .cMuted { font-size: 12px; color: #93a7bc; line-height: 1.5; margin: 0; }
+    .cRow { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .cInput, .cTextarea {
+      width: 100%; background: #09101c; color: #eaf1fc;
+      border: 1px solid #354963; border-radius: 8px; padding: 9px 11px;
+      font: inherit; font-size: 12px;
+    }
+    .cInput.flex1 { flex: 1; min-width: 120px; width: auto; }
+    .cTextarea { min-height: 130px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; resize: vertical; }
+    .cBtn {
+      border: 1px solid #ffffff22; background: #203247; color: #e2effc;
+      border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600;
+    }
+    .cBtn:hover { background: #2b435e; }
+    .cBtn.primary { background: #74e7ec; color: #08202c; border-color: #74e7ec; }
+    .cBtn.danger { border-color: #ff7c7c55; color: #ffb3b3; background: #3b1c24; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+      padding: 4px 10px; border-radius: 999px; background: #0c1422; border: 1px solid #ffffff1a;
+      color: #b7cae0;
+    }
+    .feed {
+      display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; margin-top: 10px;
+    }
+    .feedItem {
+      background: #0c1422; border: 1px solid #ffffff14; border-radius: 9px;
+      padding: 10px 12px; font-size: 12px; line-height: 1.45;
+    }
+    .feedItem .meta {
+      display: flex; justify-content: space-between; font-size: 10px; color: #7e96ad; margin-bottom: 4px;
+    }
+    .miniGrid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .miniCell {
+      background: #0b1320; border: 1px solid #ffffff14; border-radius: 7px;
+      padding: 7px 6px; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums;
+    }
+    .miniCell small { display: block; font-size: 10px; color: #7f95ab; }
+    details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #9ddcf0; }
+    label.cToggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #c9d9ea; margin-top: 10px; cursor: pointer; }
+
+    @media (max-width: 780px) {
+      .top { padding: 0 12px; }
+      .brand small { display: none; }
+      .brand b { font-size: 11px; }
+      .actions { gap: 5px; }
+      .btn { padding: 8px 9px; font-size: 11px; }
+      .hud { top: 84px; left: 12px; width: 125px; padding: 11px; }
+      .legend { height: 180px; margin-right: 8px; }
+      .ticks { font-size: 9px; }
+      .bottom { left: 12px; right: 12px; bottom: 12px; }
+      .info { max-width: 195px; font-size: 10px; }
+      .viewBtns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="brandmark">◈</div>
+      <div>
+        <b>SKIN / MATERIAL LAB</b>
+        <small>LIVE ELECTROSTATIC FIELD VISUALIZATION · 305 × 305 MM</small>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="recLabel" class="rec">● REC</span>
+      <span class="helper" id="status"><span class="dot"></span>OFFLINE</span>
+      <button class="btn primary" id="connect">Connect ESP32</button>
+      <button class="btn" id="cloudBtn">☁ Cloud</button>
+      <button class="btn" id="record">◉ Record</button>
+      <button class="btn" id="settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <aside class="hud">
+    <div class="eyebrow">Response intensity</div>
+    <div style="font-size:12px;margin-top:8px;color:#d6e7f4">Capacitive change (%)</div>
+    <div class="legendrow">
+      <div class="legend"></div>
+      <div class="ticks" id="ticks">
+        <span>15.0% · HIGH</span><span>12.0%</span><span>9.0%</span><span>6.0%</span><span>3.0%</span><span>0.0% · LOW</span>
+      </div>
+    </div>
+    <div class="reading">
+      <div><span>PEAK RESPONSE</span><br><strong id="peak">0.0%</strong></div>
+      <div><span>TOUCHES</span><br><strong id="count">0</strong></div>
+    </div>
+    <div style="font-size:10px;color:#8198ab;margin-top:12px">Blue → green → yellow → red</div>
+  </aside>
+
+  <div class="bottom">
+    <div class="info">
+      <b>SILICONE SENSING SURFACE</b><br>
+      305 × 305 × 2 mm · Continuous response field<br>
+      <span id="mode">Waiting for live ESP32 or Cloud data</span><br>
+      <span style="color:#6e879d">Drag orbit · Right-drag pan · Scroll zoom</span>
+    </div>
+    <div class="viewBtns">
+      <button class="mini" id="topView">TOP</button>
+      <button class="mini" id="isoView">ISOMETRIC</button>
+      <button class="mini" id="resetView">RESET</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="scrim" id="scrim"></div>
+
+  <section class="side" id="side">
+    <div class="sideHead">
+      <div>
+        <div class="eyebrow">Measurement control</div>
+        <h2>Calibration &amp; Sensor Settings</h2>
+      </div>
+      <button class="btn" id="close">✕ Close</button>
+    </div>
+    <iframe id="calibration" title="Sensor calibration and electrode mapping" src="calibration.html"></iframe>
+  </section>
+
+  <section class="side narrow" id="cloudSide">
+    <div class="sideHead">
+      <div>
+        <div class="eyebrow">Multi-device sync</div>
+        <h2>Firebase Live &amp; Results</h2>
+      </div>
+      <button class="btn" id="cloudClose">✕ Close</button>
+    </div>
+    <div class="cloudBody">
+      <div class="cCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">Room &amp; Stream Status</h3>
+          <span class="pill" id="cloudPill"><span class="dot"></span>Not configured</span>
+        </div>
+        <p class="cMuted" id="cloudHint" style="margin-top:8px">
+          Connect a desktop with ESP32 to stream live 3D skin touches, and open the same Room link on any phone or laptop.
+        </p>
+        <div class="cRow">
+          <input class="cInput flex1" id="roomInput" placeholder="Room ID (e.g. skin-lab-1)">
+          <button class="cBtn primary" id="joinRoom">Join Room</button>
+          <button class="cBtn" id="copyLink">Copy Link</button>
+        </div>
+        <label class="cToggle">
+          <input type="checkbox" id="publishToggle" checked>
+          <span>Publish live ESP32 data &amp; results when USB is connected</span>
+        </label>
+        <div class="cRow" style="justify-content:space-between;margin-top:12px">
+          <span class="cMuted" id="hostInfo">Host: —</span>
+          <button class="cBtn" id="cloudDisconnect">Pause Cloud</button>
+        </div>
+      </div>
+
+      <div class="cCard">
+        <h3>Live 3 × 3 Electrode Telemetry</h3>
+        <div class="miniGrid" id="miniGrid"></div>
+      </div>
+
+      <div class="cCard">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Interactions &amp; Results</h3>
+          <button class="cBtn danger" id="clearHistory" style="padding:5px 9px;font-size:11px">Clear</button>
+        </div>
+        <p class="cMuted" style="margin-top:6px">Touch sessions and calibration test results synced in real time across devices.</p>
+        <div class="feed" id="cloudFeed">
+          <div class="feedItem"><span class="cMuted">No cloud events yet.</span></div>
+        </div>
+      </div>
+
+      <div class="cCard">
+        <details id="configDetails">
+          <summary>Firebase Project Config (Realtime Database)</summary>
+          <p class="cMuted" style="margin-top:8px">
+            Paste your <code>firebaseConfig</code> snippet from Firebase Console (or edit <code>firebase-config.json</code>). Requires Realtime Database enabled.
+          </p>
+          <textarea class="cTextarea" id="configInput" style="margin-top:8px" placeholder='Paste firebaseConfig JS object or JSON here, e.g.:
+{
+  "apiKey": "...",
+  "authDomain": "...",
+  "databaseURL": "https://your-project-default-rtdb.firebaseio.com",
+  "projectId": "...",
+  "appId": "..."
+}'></textarea>
+          <div class="cRow">
+            <button class="cBtn primary" id="saveFirebaseConfig">Save &amp; Connect</button>
+            <button class="cBtn danger" id="resetFirebaseConfig">Clear Saved Config</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
+    import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getDatabase, ref, set, update, push, remove, onValue, onDisconnect,
+      query, limitToLast, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+
+    const $ = id => document.getElementById(id);
+    const viewport = $('viewport');
+
+    // --- 3D Scene Setup ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#080d16');
+    scene.fog = new THREE.Fog('#080d16', 700, 1400);
+    const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, 1, 3000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    viewport.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0x9dc8e5, 1.5));
+    const light = new THREE.DirectionalLight(0xe9f8ff, 2.4);
+    light.position.set(-180, 420, 210);
+    scene.add(light);
+    const fill = new THREE.DirectionalLight(0x4aa2da, 1);
+    fill.position.set(220, 90, -140);
+    scene.add(fill);
+
+    const grid = new THREE.GridHelper(800, 24, 0x23445b, 0x182b3c);
+    grid.position.y = -17;
+    scene.add(grid);
+
+    const surfaceSize = 305, seg = 84;
+    const geometry = new THREE.PlaneGeometry(surfaceSize, surfaceSize, seg, seg);
+    geometry.rotateX(-Math.PI / 2);
+    const basePositions = geometry.attributes.position;
+    const colors = new Float32Array(basePositions.count * 3);
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const sheet = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+      vertexColors: true, metalness: .1, roughness: .38, side: THREE.DoubleSide, transparent: false
+    }));
+    scene.add(sheet);
+
+    const rim = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(305, 2.8, 305)),
+      new THREE.LineBasicMaterial({ color: 0x5b8299, transparent: true, opacity: .5 })
+    );
+    rim.position.y = -2.1;
+    scene.add(rim);
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(305, 3.5, 305),
+      new THREE.MeshStandardMaterial({ color: 0x182b39, metalness: .25, roughness: .55 })
+    );
+    slab.position.y = -3.3;
+    scene.add(slab);
+
+    const matColors = ['#1442b6', '#009ee5', '#21d8ae', '#f3d748', '#fa832d', '#e8313d'].map(x => new THREE.Color(x));
+    function ramp(v) {
+      v = Math.max(0, Math.min(1, v));
+      const t = v * (matColors.length - 1), i = Math.min(matColors.length - 2, Math.floor(t));
+      return matColors[i].clone().lerp(matColors[i + 1], t - i);
+    }
+
+    const trackLayer = new THREE.Group();
+    scene.add(trackLayer);
+    const lineMaterials = [
+      new THREE.LineBasicMaterial({ color: 0xb5fbff, transparent: true, opacity: .9 }),
+      new THREE.LineBasicMaterial({ color: 0xffd59e, transparent: true, opacity: .9 })
+    ];
+    const dotMaterials = [
+      new THREE.MeshBasicMaterial({ color: 0xe6feff }),
+      new THREE.MeshBasicMaterial({ color: 0xffe8b7 })
+    ];
+    const glowMaterials = [
+      new THREE.MeshBasicMaterial({ color: 0x57e7ff, transparent: true, opacity: .13, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: 0xffa757, transparent: true, opacity: .13, depthWrite: false })
+    ];
+
+    let rawValues = Array(9).fill(0), valid = Array(9).fill(false), tracks = [];
+    let touchThreshold = 7, scale = 15, live = false, showTrails = true;
+
+    // Build mini 3x3 telemetry grid inside Cloud drawer
+    const miniCells = [];
+    for (let i = 0; i < 9; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'miniCell';
+      cell.innerHTML = `<small>E${i + 1}</small><span>—</span>`;
+      $('miniGrid').appendChild(cell);
+      miniCells.push(cell);
+    }
+
+    function updateMiniGrid() {
+      for (let i = 0; i < 9; i++) {
+        const span = miniCells[i].querySelector('span');
+        if (!valid[i]) {
+          span.textContent = 'OFF';
+          miniCells[i].style.borderColor = '#ffffff12';
+          miniCells[i].style.background = '#0b1320';
+          continue;
+        }
+        const v = rawValues[i] || 0;
+        span.textContent = v.toFixed(1) + '%';
+        const ratio = Math.min(1, Math.max(0, v / Math.max(1, scale)));
+        miniCells[i].style.borderColor = v >= touchThreshold ? '#57e7ff88' : '#ffffff1a';
+        miniCells[i].style.background = `rgba(32, 160, 210, ${(0.05 + ratio * 0.35).toFixed(2)})`;
+      }
+    }
+
+    function responseAt(x, z) {
+      let sum = 0, weight = 0;
+      for (let i = 0; i < 9; i++) {
+        if (!valid[i]) continue;
+        const cx = -101.666 + (i % 3) * 101.666, cz = -101.666 + Math.floor(i / 3) * 101.666;
+        const d2 = ((x - cx) / 73) ** 2 + ((z - cz) / 73) ** 2;
+        const w = Math.exp(-.5 * d2);
+        sum += Math.max(0, rawValues[i]) * w;
+        weight += w;
+      }
+      return weight > 0.025 ? sum / Math.max(1, weight * .8) : 0;
+    }
+
+    function rebuildField() {
+      const attr = geometry.getAttribute('color');
+      const pos = geometry.getAttribute('position');
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), z = pos.getZ(i), r = responseAt(x, z);
+        const strength = Math.min(1, Math.max(0, r / scale));
+        const c = ramp(strength);
+        c.multiplyScalar(.67 + strength * .45);
+        attr.setXYZ(i, c.r, c.g, c.b);
+        pos.setY(i, Math.min(5, strength * 2.6));
+      }
+      attr.needsUpdate = true;
+      pos.needsUpdate = true;
+      geometry.computeVertexNormals();
+      updateMiniGrid();
+    }
+
+    function refreshTracks() {
+      while (trackLayer.children.length) {
+        const o = trackLayer.children[0];
+        trackLayer.remove(o);
+        if (o.geometry) o.geometry.dispose();
+      }
+      tracks.slice(0, 2).forEach((t, i) => {
+        const history = t.history || [];
+        const points = history
+          .filter(p => Number.isFinite(p.x) && Number.isFinite(p.y))
+          .map(p => new THREE.Vector3((p.x / 300 - .5) * 305, 4.5, (p.y / 300 - .5) * 305));
+        if (points.length > 1 && showTrails) {
+          trackLayer.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), lineMaterials[i]));
+        }
+        const x = (t.x / 300 - .5) * 305, z = (t.y / 300 - .5) * 305;
+        const glow = new THREE.Mesh(new THREE.SphereGeometry(9, 18, 10), glowMaterials[i]);
+        glow.position.set(x, 5, z);
+        glow.scale.y = .28;
+        trackLayer.add(glow);
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(3.5, 16, 12), dotMaterials[i]);
+        dot.position.set(x, 7, z);
+        trackLayer.add(dot);
+        trackLayer.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 5, z), new THREE.Vector3(x, 23, z)]),
+          lineMaterials[i]
+        ));
+      });
+      $('count').textContent = tracks.length;
+    }
+
+    function applyTrackingFrame(d, sourceLabel) {
+      rawValues = (Array.isArray(d.values) ? d.values : Array(9).fill(0)).map(x => Number.isFinite(x) ? x : 0);
+      valid = Array.isArray(d.valid) && d.valid.length === 9 ? d.valid.map(Boolean) : Array(9).fill(false);
+      tracks = Array.isArray(d.tracks) ? d.tracks : [];
+      touchThreshold = Number.isFinite(d.touch) ? d.touch : 7;
+      scale = Math.max(1, Number(d.scale) || 15);
+      $('peak').textContent = Math.max(0, ...rawValues).toFixed(1) + '%';
+      const prefix = sourceLabel ? `${sourceLabel} · ` : '';
+      $('mode').textContent = prefix + (tracks.length ? 'Touch response · continuous stroke' : 'Live sensor response');
+      const tickEls = $('ticks').children;
+      for (let i = 0; i < tickEls.length; i++) {
+        tickEls[i].textContent = (scale * (1 - i / (tickEls.length - 1))).toFixed(1) + '%' + (i === 0 ? ' · HIGH' : i === tickEls.length - 1 ? ' · LOW' : '');
+      }
+      rebuildField();
+      refreshTracks();
+    }
+
+    function clearVisualState() {
+      rawValues = Array(9).fill(0);
+      valid = Array(9).fill(false);
+      tracks = [];
+      $('peak').textContent = '0.0%';
+      rebuildField();
+      refreshTracks();
+    }
+
+    // --- Camera Controls ---
+    let az = .66, polar = .95, radius = 670, target = new THREE.Vector3(0, 0, 0);
+    let dragging = false, dragButton = 0, lastX = 0, lastY = 0;
+    function applyCamera() {
+      camera.position.set(
+        target.x + radius * Math.sin(polar) * Math.sin(az),
+        target.y + radius * Math.cos(polar),
+        target.z + radius * Math.sin(polar) * Math.cos(az)
+      );
+      camera.lookAt(target);
+    }
+    applyCamera();
+
+    const el = renderer.domElement;
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      dragging = true; dragButton = e.button; lastX = e.clientX; lastY = e.clientY;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (dragButton === 2 || e.shiftKey) {
+        const s = radius / 950;
+        const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+        const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+        target.addScaledVector(right, -dx * s).addScaledVector(up, dy * s);
+      } else {
+        az -= dx * .006;
+        polar = Math.max(.05, Math.min(Math.PI - .05, polar + dy * .006));
+      }
+      applyCamera();
+    });
+    el.addEventListener('pointerup', () => dragging = false);
+    el.addEventListener('pointercancel', () => dragging = false);
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      radius = Math.max(230, Math.min(1600, radius * Math.exp(e.deltaY * .001)));
+      applyCamera();
+    }, { passive: false });
+
+    $('topView').onclick = () => { az = 0; polar = .025; applyCamera(); };
+    $('isoView').onclick = () => { az = .66; polar = .95; applyCamera(); };
+    $('resetView').onclick = () => { az = .66; polar = .95; radius = 670; target.set(0, 0, 0); applyCamera(); };
+
+    let toastTimer = null;
+    function toast(t) {
+      $('toast').textContent = t;
+      $('toast').classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3200);
+    }
+
+    // --- Drawers & Iframe Engine ---
+    const frame = $('calibration');
+    let ready = false;
+    function engine(action) {
+      if (!ready) { toast('Calibration engine is loading'); return; }
+      if (action === 'connect' && !('serial' in navigator)) {
+        toast('Web Serial is desktop Chrome/Edge only — use ☁ Cloud to view live data here');
+        openDrawer('cloud');
+        return;
+      }
+      frame.contentWindow.postMessage({ source: 'skin-ui', action }, location.origin);
+    }
+    $('connect').onclick = () => engine('connect');
+
+    function openDrawer(which) {
+      $('side').classList.toggle('open', which === 'settings');
+      $('cloudSide').classList.toggle('open', which === 'cloud');
+      $('scrim').classList.toggle('show', which === 'settings' || which === 'cloud');
+    }
+    $('settings').onclick = () => openDrawer('settings');
+    $('cloudBtn').onclick = () => openDrawer('cloud');
+    $('close').onclick = () => openDrawer(null);
+    $('cloudClose').onclick = () => openDrawer(null);
+    $('scrim').onclick = () => openDrawer(null);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') openDrawer(null); });
+
+    // --- Firebase Realtime Database Sync ---
+    const ROOM_LS = 'skinCloudRoom';
+    const CONFIG_LS = 'skinFirebaseConfig';
+    const PUBLISH_LS = 'skinCloudPublish';
+    const DEVICE_ID = localStorage.getItem('skinDeviceId') || (() => {
+      const id = 'dev-' + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem('skinDeviceId', id);
+      return id;
+    })();
+    const DEVICE_NAME = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)
+      ? 'Mobile Viewer'
+      : (navigator.platform || 'Desktop');
+
+    function sanitizeRoom(r) {
+      const clean = String(r || '').trim().replace(/[^a-zA-Z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+      return clean || 'skin-lab-1';
+    }
+
+    const urlRoom = new URLSearchParams(location.search).get('room');
+    let currentRoom = sanitizeRoom(urlRoom || localStorage.getItem(ROOM_LS) || 'skin-lab-1');
+    $('roomInput').value = currentRoom;
+    $('publishToggle').checked = localStorage.getItem(PUBLISH_LS) !== 'false';
+
+    let fbApp = null, fbDb = null, fbConfig = null, fbConnected = false;
+    let liveUnsub = null, feedUnsub = null, resultsUnsub = null, connUnsub = null;
+    let remoteOnline = false, lastRemoteAt = 0, lastRemoteHost = '';
+    let latestInteractions = [], latestResults = [];
+    let lastPublishTime = 0, pendingPublishTimer = null, lastLiveFrame = null;
+    let activeInteraction = null, releaseCheckTimer = null;
+
+    function updateStatusUI() {
+      const cloudReady = fbConnected && !cloudPaused;
+      if (live) {
+        const label = (cloudReady && $('publishToggle').checked) ? 'LIVE · CLOUD' : 'LIVE';
+        $('status').innerHTML = `<span class="dot live"></span>${label}`;
+        $('connect').textContent = 'Disconnect';
+        $('cloudBtn').classList.toggle('cloud-on', cloudReady && $('publishToggle').checked);
+      } else if (cloudReady && remoteOnline) {
+        $('status').innerHTML = `<span class="dot cloud"></span>CLOUD LIVE`;
+        $('connect').textContent = 'Connect ESP32';
+        $('cloudBtn').classList.add('cloud-on');
+      } else if (cloudReady) {
+        $('status').innerHTML = `<span class="dot wait"></span>CLOUD IDLE`;
+        $('connect').textContent = 'Connect ESP32';
+        $('cloudBtn').classList.add('cloud-on');
+      } else {
+        $('status').innerHTML = `<span class="dot"></span>OFFLINE`;
+        $('connect').textContent = 'Connect ESP32';
+        $('cloudBtn').classList.remove('cloud-on');
+      }
+
+      if (!fbConfig) {
+        $('cloudPill').innerHTML = '<span class="dot"></span>Not configured';
+        $('hostInfo').textContent = 'Paste Firebase config below to enable sync';
+      } else if (cloudPaused) {
+        $('cloudPill').innerHTML = '<span class="dot"></span>Paused';
+        $('hostInfo').textContent = 'Cloud sync paused';
+      } else if (!fbConnected) {
+        $('cloudPill').innerHTML = '<span class="dot wait"></span>Connecting…';
+        $('hostInfo').textContent = `Room: ${currentRoom}`;
+      } else if (live && $('publishToggle').checked) {
+        $('cloudPill').innerHTML = '<span class="dot live"></span>Publishing Host';
+        $('hostInfo').textContent = `Streaming from this device (${DEVICE_NAME}) → ${currentRoom}`;
+      } else if (remoteOnline) {
+        $('cloudPill').innerHTML = '<span class="dot cloud"></span>Viewing Live';
+        $('hostInfo').textContent = `Host online: ${lastRemoteHost || 'ESP32 Host'} · Room ${currentRoom}`;
+      } else {
+        $('cloudPill').innerHTML = '<span class="dot wait"></span>Waiting for Host';
+        $('hostInfo').textContent = `Connected to ${currentRoom} · No active ESP32 host`;
+      }
+    }
+
+    function cleanSdkConfig(obj) {
+      if (!obj || typeof obj !== 'object') return null;
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (typeof v === 'string' && v.trim()) out[k] = v.trim();
+      }
+      if (out.databaseURL) out.databaseURL = out.databaseURL.replace(/\/+$/, '');
+      return out.databaseURL ? out : null;
+    }
+
+    function parseFirebaseConfig(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) return null;
+      // Allow pasting just the Realtime Database URL directly
+      if (/^https:\/\/[^\s]+$/i.test(txt)) {
+        return { databaseURL: txt.replace(/\/+$/, '') };
+      }
+      // Try strict JSON first
+      try {
+        const cleaned = cleanSdkConfig(JSON.parse(txt));
+        if (cleaned) return cleaned;
+      } catch (_) {}
+      // Extract key: "value" pairs from JS object snippet (e.g., const firebaseConfig = { ... };)
+      const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId', 'defaultRoom'];
+      const out = {};
+      for (const k of keys) {
+        const re = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+        const m = txt.match(re);
+        if (m) out[k] = m[1].trim();
+      }
+      const cleaned = cleanSdkConfig(out);
+      if (!cleaned) {
+        throw new Error('Provide a valid Realtime Database "databaseURL" (e.g. https://your-project-default-rtdb.firebaseio.com).');
+      }
+      return cleaned;
+    }
+
+    function formatTime(ms) {
+      if (!ms) return '';
+      return new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderFeed() {
+      const merged = [
+        ...latestInteractions.map(x => ({ ...x, _kind: 'touch', _ts: x.endedAt || x.startedAt || 0 })),
+        ...latestResults.map(x => ({ ...x, _kind: 'result', _ts: x.createdAt || 0 }))
+      ].sort((a, b) => b._ts - a._ts).slice(0, 35);
+
+      if (!merged.length) {
+        $('cloudFeed').innerHTML = '<div class="feedItem"><span class="cMuted">No interactions or results recorded in this room yet.</span></div>';
+        return;
+      }
+      $('cloudFeed').innerHTML = merged.map(item => {
+        if (item._kind === 'touch') {
+          const dur = item.durationMs ? `${(item.durationMs / 1000).toFixed(1)}s` : '—';
+          const pos = Number.isFinite(item.lastXmm) && Number.isFinite(item.lastYmm)
+            ? `(${Math.round(item.lastXmm)}, ${Math.round(item.lastYmm)}) mm` : 'No coordinates';
+          return `<div class="feedItem">
+            <div class="meta"><span>Touch interaction · ${escapeHtml(item.hostName || 'Host')}</span><span>${formatTime(item._ts)}</span></div>
+            <div>Peak <b>${Number(item.peak || 0).toFixed(1)}%</b> · ${item.maxTouches || 1} touch · ${dur} · ${escapeHtml(pos)}</div>
+          </div>`;
+        }
+        return `<div class="feedItem">
+          <div class="meta"><span>${escapeHtml((item.kind || 'result').toUpperCase())} · ${escapeHtml(item.hostName || 'Host')}</span><span>${formatTime(item._ts)}</span></div>
+          <div>${escapeHtml(item.summary || '')}</div>
+        </div>`;
+      }).join('');
+    }
+
+    let cloudPaused = false;
+
+    function detachRoomListeners() {
+      if (liveUnsub) { liveUnsub(); liveUnsub = null; }
+      if (feedUnsub) { feedUnsub(); feedUnsub = null; }
+      if (resultsUnsub) { resultsUnsub(); resultsUnsub = null; }
+      if (connUnsub) { connUnsub(); connUnsub = null; }
+      remoteOnline = false;
+      latestInteractions = [];
+      latestResults = [];
+      renderFeed();
+    }
+
+    function subscribeRoom(roomId) {
+      detachRoomListeners();
+      if (!fbDb || cloudPaused) { updateStatusUI(); return; }
+
+      const connRef = ref(fbDb, '.info/connected');
+      connUnsub = onValue(connRef, snap => {
+        fbConnected = !!snap.val();
+        if (fbConnected && live && $('publishToggle').checked) {
+          setupHostDisconnect(roomId);
+        }
+        updateStatusUI();
+      });
+
+      const liveRef = ref(fbDb, `rooms/${roomId}/live`);
+      liveUnsub = onValue(liveRef, snap => {
+        const data = snap.val();
+        if (!data) {
+          remoteOnline = false;
+          if (!live) {
+            clearVisualState();
+            $('mode').textContent = 'Connected to Cloud · Waiting for ESP32 host';
+          }
+          updateStatusUI();
+          return;
+        }
+        lastRemoteHost = data.hostName || 'ESP32 Host';
+        if (live) {
+          // Local USB ESP32 takes priority over remote stream
+          updateStatusUI();
+          return;
+        }
+        if (data.online) {
+          remoteOnline = true;
+          lastRemoteAt = Date.now();
+          applyTrackingFrame(data, 'Cloud live');
+        } else {
+          remoteOnline = false;
+          clearVisualState();
+          $('mode').textContent = 'Cloud host offline · Waiting for ESP32';
+        }
+        updateStatusUI();
+      }, err => {
+        $('hostInfo').textContent = 'Firebase read error: ' + (err?.message || 'Permission denied — check RTDB Rules');
+        toast('Firebase read blocked: check Realtime Database Rules');
+      });
+
+      const interRef = query(ref(fbDb, `rooms/${roomId}/interactions`), limitToLast(25));
+      feedUnsub = onValue(interRef, snap => {
+        const val = snap.val() || {};
+        latestInteractions = Object.values(val);
+        renderFeed();
+      }, () => {});
+
+      const resRef = query(ref(fbDb, `rooms/${roomId}/results`), limitToLast(15));
+      resultsUnsub = onValue(resRef, snap => {
+        const val = snap.val() || {};
+        latestResults = Object.values(val);
+        renderFeed();
+      }, () => {});
+
+      updateStatusUI();
+    }
+
+    function setupHostDisconnect(roomId) {
+      if (!fbDb) return;
+      const liveRef = ref(fbDb, `rooms/${roomId}/live`);
+      onDisconnect(liveRef).update({
+        online: false,
+        tracks: [],
+        values: Array(9).fill(0),
+        updatedAt: serverTimestamp()
+      }).catch(() => {});
+    }
+
+    function buildCompactLivePayload(d, online) {
+      return {
+        online: !!online,
+        hostId: DEVICE_ID,
+        hostName: DEVICE_NAME,
+        updatedAt: serverTimestamp(),
+        values: (d?.values || Array(9).fill(0)).map(v => Number.isFinite(v) ? Math.round(v * 100) / 100 : 0),
+        valid: Array.isArray(d?.valid) ? d.valid.map(Boolean) : Array(9).fill(false),
+        tracks: (d?.tracks || []).slice(0, 2).map(t => ({
+          x: Math.round(t.x * 10) / 10,
+          y: Math.round(t.y * 10) / 10,
+          signal: Math.round((t.signal || 0) * 10) / 10,
+          history: (t.history || []).slice(-18).map(p => ({
+            x: Math.round(p.x * 10) / 10,
+            y: Math.round(p.y * 10) / 10
+          }))
+        })),
+        touch: Number.isFinite(d?.touch) ? d.touch : 7,
+        prox: Number.isFinite(d?.prox) ? d.prox : 3,
+        scale: Math.max(1, Number(d?.scale) || 15),
+        peak: Math.round(Math.max(0, ...(d?.values || [0])) * 100) / 100
+      };
+    }
+
+    let writeWarned = false;
+    function handleWriteErr(err) {
+      if (writeWarned) return;
+      writeWarned = true;
+      toast('Firebase write blocked: check Realtime Database Rules');
+      $('hostInfo').textContent = 'Firebase write error: ' + (err?.message || 'Permission denied');
+    }
+
+    function publishLiveFrame(d) {
+      if (!fbDb || cloudPaused || !$('publishToggle').checked) return;
+      lastLiveFrame = d;
+      const now = performance.now();
+      const elapsed = now - lastPublishTime;
+      const sendNow = () => {
+        lastPublishTime = performance.now();
+        pendingPublishTimer = null;
+        if (!fbDb || cloudPaused || !live || !$('publishToggle').checked) return;
+        const payload = buildCompactLivePayload(lastLiveFrame, true);
+        set(ref(fbDb, `rooms/${currentRoom}/live`), payload).catch(handleWriteErr);
+      };
+      if (elapsed >= 90) {
+        if (pendingPublishTimer) { clearTimeout(pendingPublishTimer); pendingPublishTimer = null; }
+        sendNow();
+      } else if (!pendingPublishTimer) {
+        pendingPublishTimer = setTimeout(sendNow, 90 - elapsed);
+      }
+    }
+
+    function publishOfflineState() {
+      if (pendingPublishTimer) { clearTimeout(pendingPublishTimer); pendingPublishTimer = null; }
+      if (!fbDb || cloudPaused) return;
+      const payload = buildCompactLivePayload(null, false);
+      set(ref(fbDb, `rooms/${currentRoom}/live`), payload).catch(() => {});
+    }
+
+    function trackInteractionForCloud(d) {
+      if (!fbDb || cloudPaused || !$('publishToggle').checked) return;
+      const tList = d.tracks || [];
+      const peak = Math.max(0, ...(d.values || [0]).filter(Number.isFinite));
+      const now = Date.now();
+      if (tList.length > 0) {
+        clearTimeout(releaseCheckTimer);
+        releaseCheckTimer = null;
+        const primary = tList[0];
+        const xmm = primary.x / 300 * 305;
+        const ymm = primary.y / 300 * 305;
+        if (!activeInteraction) {
+          activeInteraction = {
+            startedAt: now,
+            peak,
+            maxTouches: tList.length,
+            lastXmm: xmm,
+            lastYmm: ymm
+          };
+        } else {
+          activeInteraction.peak = Math.max(activeInteraction.peak, peak);
+          activeInteraction.maxTouches = Math.max(activeInteraction.maxTouches, tList.length);
+          activeInteraction.lastXmm = xmm;
+          activeInteraction.lastYmm = ymm;
+        }
+      } else if (activeInteraction && !releaseCheckTimer) {
+        releaseCheckTimer = setTimeout(() => {
+          releaseCheckTimer = null;
+          finalizeActiveInteraction();
+        }, 450);
+      }
+    }
+
+    function finalizeActiveInteraction() {
+      if (!activeInteraction || !fbDb || cloudPaused || !$('publishToggle').checked) {
+        activeInteraction = null;
+        return;
+      }
+      const endedAt = Date.now();
+      const durationMs = Math.max(100, endedAt - activeInteraction.startedAt);
+      const entry = {
+        startedAt: activeInteraction.startedAt,
+        endedAt,
+        durationMs,
+        peak: Math.round(activeInteraction.peak * 10) / 10,
+        maxTouches: activeInteraction.maxTouches,
+        lastXmm: Math.round(activeInteraction.lastXmm),
+        lastYmm: Math.round(activeInteraction.lastYmm),
+        hostId: DEVICE_ID,
+        hostName: DEVICE_NAME
+      };
+      activeInteraction = null;
+      push(ref(fbDb, `rooms/${currentRoom}/interactions`), entry).catch(() => {});
+    }
+
+    function publishResultToCloud(kind, summary, details) {
+      if (!fbDb || cloudPaused || !$('publishToggle').checked) return;
+      push(ref(fbDb, `rooms/${currentRoom}/results`), {
+        kind: kind || 'result',
+        summary: String(summary || ''),
+        details: details || null,
+        createdAt: Date.now(),
+        hostId: DEVICE_ID,
+        hostName: DEVICE_NAME
+      }).catch(() => {});
+    }
+
+    async function initFirebase(configObj) {
+      detachRoomListeners();
+      writeWarned = false;
+      if (fbApp) {
+        try { await deleteApp(fbApp); } catch (_) {}
+        fbApp = null; fbDb = null; fbConnected = false;
+      }
+      const cleaned = cleanSdkConfig(configObj);
+      if (!cleaned) {
+        fbConfig = null;
+        updateStatusUI();
+        return;
+      }
+      fbConfig = cleaned;
+      if (!urlRoom && !localStorage.getItem(ROOM_LS) && cleaned.defaultRoom) {
+        currentRoom = sanitizeRoom(cleaned.defaultRoom);
+        $('roomInput').value = currentRoom;
+      }
+      const { defaultRoom: _ignored, ...sdkConfig } = cleaned;
+      fbApp = initializeApp(sdkConfig, 'skin-lab-' + Date.now());
+      fbDb = getDatabase(fbApp);
+      cloudPaused = false;
+      $('cloudDisconnect').textContent = 'Pause Cloud';
+      subscribeRoom(currentRoom);
+    }
+
+    // Staleness guard if remote host disconnects abruptly without firing onDisconnect yet
+    setInterval(() => {
+      if (!live && remoteOnline && lastRemoteAt && Date.now() - lastRemoteAt > 8000) {
+        // Keep last state visible if host is just idle, or check softly — only warn in hint
+        $('hostInfo').textContent = `Host: ${lastRemoteHost || 'ESP32'} · Room ${currentRoom} (no new packets for ${Math.round((Date.now() - lastRemoteAt) / 1000)}s)`;
+      }
+    }, 2000);
+
+    // Cloud Drawer Actions
+    $('joinRoom').onclick = () => {
+      currentRoom = sanitizeRoom($('roomInput').value);
+      $('roomInput').value = currentRoom;
+      localStorage.setItem(ROOM_LS, currentRoom);
+      const url = new URL(location.href);
+      url.searchParams.set('room', currentRoom);
+      history.replaceState(null, '', url.toString());
+      if (fbDb) subscribeRoom(currentRoom);
+      toast(`Joined room: ${currentRoom}`);
+    };
+
+    $('copyLink').onclick = async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('room', currentRoom);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        toast('Room viewer link copied!');
+      } catch (_) {
+        toast('Share URL: ' + url.toString());
+      }
+    };
+
+    $('publishToggle').onchange = () => {
+      localStorage.setItem(PUBLISH_LS, $('publishToggle').checked ? 'true' : 'false');
+      if (live && fbDb) {
+        if ($('publishToggle').checked) {
+          setupHostDisconnect(currentRoom);
+          if (lastLiveFrame) publishLiveFrame(lastLiveFrame);
+        } else {
+          publishOfflineState();
+        }
+      }
+      updateStatusUI();
+    };
+
+    $('cloudDisconnect').onclick = () => {
+      if (!fbDb) { toast('Configure Firebase first'); $('configDetails').open = true; return; }
+      cloudPaused = !cloudPaused;
+      if (cloudPaused) {
+        if (live) publishOfflineState();
+        detachRoomListeners();
+        fbConnected = false;
+        $('cloudDisconnect').textContent = 'Resume Cloud';
+        toast('Cloud sync paused');
+      } else {
+        $('cloudDisconnect').textContent = 'Pause Cloud';
+        subscribeRoom(currentRoom);
+        toast('Cloud sync resumed');
+      }
+      updateStatusUI();
+    };
+
+    $('clearHistory').onclick = () => {
+      if (!fbDb || cloudPaused) { toast('Connect to Firebase first'); return; }
+      if (!confirm(`Clear interaction & result history for room "${currentRoom}"?`)) return;
+      remove(ref(fbDb, `rooms/${currentRoom}/interactions`)).catch(() => {});
+      remove(ref(fbDb, `rooms/${currentRoom}/results`)).catch(() => {});
+      toast('Room history cleared');
+    };
+
+    $('saveFirebaseConfig').onclick = async () => {
+      try {
+        const parsed = parseFirebaseConfig($('configInput').value);
+        if (!parsed) { toast('Paste your Firebase config first'); return; }
+        localStorage.setItem(CONFIG_LS, JSON.stringify(parsed));
+        await initFirebase(parsed);
+        $('configDetails').open = false;
+        toast('Firebase connected!');
+      } catch (err) {
+        toast(err.message);
+      }
+    };
+
+    $('resetFirebaseConfig').onclick = async () => {
+      localStorage.removeItem(CONFIG_LS);
+      $('configInput').value = '';
+      await initFirebase(null);
+      toast('Saved browser Firebase config cleared');
+    };
+
+    // --- Engine PostMessage Bridge ---
+    window.addEventListener('message', e => {
+      if (e.origin !== location.origin || e.data?.source !== 'skin-engine') return;
+      const d = e.data;
+      if (d.type === 'ready') { ready = true; }
+      if (d.type === 'clear') {
+        tracks = [];
+        refreshTracks();
+        finalizeActiveInteraction();
+      }
+      if (d.type === 'status') {
+        const wasLive = live;
+        live = !!d.connected;
+        if (live && !wasLive && fbDb && !cloudPaused && $('publishToggle').checked) {
+          setupHostDisconnect(currentRoom);
+        }
+        if (!live && wasLive) {
+          finalizeActiveInteraction();
+          publishOfflineState();
+          clearVisualState();
+          $('mode').textContent = remoteOnline ? 'Cloud live · Waiting for packets' : 'Waiting for live ESP32 or Cloud data';
+        }
+        updateStatusUI();
+      }
+      if (d.type === 'tracking') {
+        applyTrackingFrame(d, '');
+        if (live) {
+          publishLiveFrame(d);
+          trackInteractionForCloud(d);
+        }
+      }
+      if (d.type === 'result') {
+        publishResultToCloud(d.kind, d.summary, d.details);
+      }
+    });
+
+    // --- 3D Viewport Recording ---
+    let recorder = null, chunks = [], stream = null;
+    const supported = !!(window.MediaRecorder && renderer.domElement.captureStream);
+    if (!supported) $('record').title = 'Recording requires a browser with MediaRecorder and canvas capture';
+    $('record').onclick = () => {
+      if (!supported) { toast('Screen recording not supported in this browser'); return; }
+      if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+      stream = renderer.domElement.captureStream(30);
+      const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) || '';
+      recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : {});
+      chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'video/webm' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'skin-3d-recording-' + new Date().toISOString().replace(/[:.]/g, '-') + '.webm';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+        stream.getTracks().forEach(t => t.stop());
+        $('recLabel').classList.remove('show');
+        $('record').classList.remove('on');
+        $('record').textContent = '◉ Record';
+        toast('3D model recording saved');
+      };
+      recorder.start();
+      $('recLabel').classList.add('show');
+      $('record').classList.add('on');
+      $('record').textContent = '■ Stop';
+    };
+
+    // --- Render Loop & Startup ---
+    function resize() {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    }
+    window.addEventListener('resize', resize);
+    rebuildField();
+    (function loop() { requestAnimationFrame(loop); renderer.render(scene, camera); })();
+
+    // Boot Firebase config from localStorage or ./firebase-config.json
+    (async function bootCloud() {
+      let cfg = null;
+      try {
+        const saved = localStorage.getItem(CONFIG_LS);
+        if (saved) cfg = parseFirebaseConfig(saved);
+      } catch (_) {}
+      if (!cfg) {
+        try {
+          const res = await fetch('./firebase-config.json', { cache: 'no-store' });
+          if (res.ok) {
+            const fileCfg = cleanSdkConfig(await res.json());
+            if (fileCfg) cfg = fileCfg;
+          }
+        } catch (_) {}
+      }
+      if (cfg) {
+        $('configInput').value = JSON.stringify(cfg, null, 2);
+        await initFirebase(cfg);
+      } else {
+        $('configDetails').open = true;
+        updateStatusUI();
+      }
+    })();
+  </script>
+</body>
+</html>

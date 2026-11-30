@@ -143,6 +143,7 @@ function processCapture(d){
   document.getElementById('noiseResult').textContent=stats.map((v,i)=>`E${i+1}: ${v?'σ '+v.sd.toFixed(2)+'%, deadband '+factorState.deadbands[i].toFixed(2)+'%':'unavailable'}`).join(' | ');
   localStorage.setItem('skinFinalNoise',JSON.stringify(stats));
   calMessage('Idle noise measured. Check for environmental drift and recalibrate untouched if necessary.');
+  window.parent.postMessage({source:'skin-engine',type:'result',kind:'noise',summary:'Idle noise recorded ('+stats.map((v,i)=>v?`E${i+1}:${factorState.deadbands[i].toFixed(2)}%`:`E${i+1}:OFF`).join(', ')+')'},location.origin);
  }else if(t.kind==='gain'){
   const i=t.details.i, r=readings(i).filter(x=>x>0);
   if(r.length<6){calMessage(`E${i+1}: invalid reference touch; retry.`);return;}
@@ -167,7 +168,10 @@ function processCapture(d){
    const est=estimateSpatial(vector,vector.map(Number.isFinite));
    const centroid=centroidEstimate(vector);
    const error=est?Math.hypot(est.x/300*305-t.details.x,est.y/300*305-t.details.y):null;
-   document.getElementById('testReport').textContent=`Independent test (${t.details.x}, ${t.details.y}) mm: ${est?'learned error '+error.toFixed(1)+' mm, confidence '+est.confidence.toFixed(2):'not enough spatial data'}; weighted centroid: ${centroid?'error '+Math.hypot(centroid.x/300*305-t.details.x,centroid.y/300*305-t.details.y).toFixed(1)+' mm':'unavailable'}.`;
+   const centroidError=centroid?Math.hypot(centroid.x/300*305-t.details.x,centroid.y/300*305-t.details.y):null;
+   const reportText=`Independent test (${t.details.x}, ${t.details.y}) mm: ${est?'learned error '+error.toFixed(1)+' mm, confidence '+est.confidence.toFixed(2):'not enough spatial data'}; weighted centroid: ${centroid?'error '+centroidError.toFixed(1)+' mm':'unavailable'}.`;
+   document.getElementById('testReport').textContent=reportText;
+   window.parent.postMessage({source:'skin-engine',type:'result',kind:'test',summary:reportText,details:{x:t.details.x,y:t.details.y,learnedErrorMm:error,confidence:est?.confidence??null,centroidErrorMm:centroidError}},location.origin);
    calMessage('Independent position test recorded. Repeat at several untrained positions.');
   }
  }
@@ -216,7 +220,7 @@ for(let i=0;i<9;i++){
 document.getElementById('recordNoise').onclick=()=>startCapture('noise',{},clamp(Number(document.getElementById('noiseSeconds').value)||8,3,30)*1000);
 document.getElementById('testPosition').onclick=()=>startCapture('test',{x:clamp(Number(document.getElementById('testX').value),0,305),y:clamp(Number(document.getElementById('testY').value),0,305)},2200);
 document.getElementById('clearSpatial').onclick=()=>{if(confirm('Clear all 25-point spatial training data?')){spatialSamples=[];saveSpatial();calMessage('Spatial calibration cleared.');}};
-document.getElementById('saveCal').onclick=()=>{readFactors();localStorage.setItem('skinV7Factors',JSON.stringify(factorState));saveSpatial();calMessage('Saved gains, deadbands, settings and spatial samples in this browser.');};
+document.getElementById('saveCal').onclick=()=>{readFactors();localStorage.setItem('skinV7Factors',JSON.stringify(factorState));saveSpatial();calMessage('Saved gains, deadbands, settings and spatial samples in this browser.');window.parent.postMessage({source:'skin-engine',type:'result',kind:'calibration',summary:`Calibration saved (${spatialSamples.length}/25 spatial samples)`},location.origin);};
 document.getElementById('exportCal').onclick=()=>{
  readFactors();const obj={version:1,map:physicalToChannel,factors:factorState,spatialSamples,noise:JSON.parse(localStorage.getItem('skinFinalNoise')||'null'),references:JSON.parse(localStorage.getItem('skinFinalReferences')||'{}')};
  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='skin_final_calibration.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

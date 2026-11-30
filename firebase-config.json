@@ -1,0 +1,5 @@
+{
+  "databaseURL": "https://skin-twin-3d-default-rtdb.firebaseio.com",
+  "projectId": "skin-twin-3d",
+  "defaultRoom": "skin-lab-1"
+}

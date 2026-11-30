@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": true,
+        ".write": true,
+        "live": {
+          ".validate": "newData.hasChildren(['updatedAt'])"
+        },
+        "interactions": {
+          "$entryId": {
+            ".validate": "newData.hasChildren(['endedAt', 'peak'])"
+          }
+        },
+        "results": {
+          "$resultId": {
+            ".validate": "newData.hasChildren(['createdAt', 'summary'])"
+          }
+        }
+      }
+    }
+  }
+}
